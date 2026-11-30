@@ -6,7 +6,7 @@ import { site, whatsappLink } from "@/data/site";
 
 // Порядок категорий в подвале «ёлочкой»: от самой короткой строки к самой длинной.
 // Категории, которых нет в этом списке, встанут в конец, а не пропадут.
-const footerOrder: string[] = ["skirts", "trousers", "denim", "dresses", "knit", "tops", "outerwear"];
+const footerOrder: string[] = ["skirts", "trousers", "denim", "dresses", "knit", "t-shirts", "tops", "outerwear"];
 const footerCategories = [...activeCategories].sort((a, b) => {
   const ia = footerOrder.indexOf(a.key);
   const ib = footerOrder.indexOf(b.key);

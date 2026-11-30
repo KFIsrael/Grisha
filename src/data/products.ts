@@ -1,4 +1,4 @@
-// Каталог = только товары из актуальной таблицы клиента («Grisha — шаблон товаров», 18.11.2026).
+// Каталог = только товары из актуальной таблицы клиента («Grisha — шаблон товаров», 18.11.2026; новинки — 27.11.2026).
 // Товара нет в таблице — его нет и на сайте. Фото: /images/p/{slug}-{n}.webp.
 // Поле price необязательное: без него цена на карточке просто не выводится.
 
@@ -6,6 +6,7 @@ export type CategoryKey =
   | "dresses"
   | "outerwear"
   | "knit"
+  | "t-shirts"
   | "tops"
   | "trousers"
   | "denim"
@@ -15,6 +16,7 @@ export const categories: { key: CategoryKey; title: string }[] = [
   { key: "dresses", title: "Платья" },
   { key: "outerwear", title: "Верхняя одежда" },
   { key: "knit", title: "Трикотаж" },
+  { key: "t-shirts", title: "Футболки" },
   { key: "tops", title: "Рубашки и топы" },
   { key: "trousers", title: "Брюки" },
   { key: "denim", title: "Деним" },
@@ -38,6 +40,76 @@ export type Product = {
 };
 
 export const products: Product[] = [
+  {
+    slug: "knit-polo-dress-black",
+    name: "Платье трикотажное с воротником поло",
+    category: "knit",
+    color: "Чёрный",
+    price: 17000,
+    isNew: true,
+    sizes: ["S", "M", "L", "XL"],
+    composition: "50% вискоза, 28% полиэстер, 22% найлон",
+    care: "Ручная деликатная стирка; сушить горизонтально",
+    description: "Платье-поло из супермягкого трикотажа с эффектом кашемира.",
+    fit: "По фигуре. Рост модели 175 см, на ней размер S",
+    images: 5, // артикул FW26POLOKNITDRESS
+  },
+  {
+    slug: "knit-crew-dress-grey",
+    name: "Платье трикотажное с круглым вырезом",
+    category: "knit",
+    color: "Серый меланж",
+    price: 15000,
+    isNew: true,
+    sizes: ["S", "M", "L", "XL"],
+    composition: "50% вискоза, 28% полиэстер, 22% найлон",
+    care: "Ручная деликатная стирка; сушить горизонтально",
+    description: "Платье из супермягкого трикотажа с эффектом кашемира.",
+    fit: "По фигуре. Рост модели 175 см, на ней размер S",
+    images: 6, // артикул FW26CREWKNITDRESS
+  },
+  {
+    slug: "basic-tee-white",
+    name: "Футболка базовая",
+    category: "t-shirts",
+    color: "Белый",
+    price: 2500,
+    isNew: true,
+    sizes: ["S", "M", "L", "XL", "2XL"],
+    composition: "92% хлопок, 8% спандекс",
+    care: "Ручная бережная стирка в холодной воде",
+    description: "Базовая футболка с круглым вырезом из супермягкого хлопкового трикотажа.",
+    fit: "По фигуре. Рост модели 175 см, на ней размер S",
+    images: 6, // артикул FW26BASICCREWTEE
+  },
+  {
+    slug: "basic-tee-grey",
+    name: "Футболка базовая",
+    category: "t-shirts",
+    color: "Серый",
+    price: 2500,
+    isNew: true,
+    sizes: ["S", "M", "L", "XL", "2XL"],
+    composition: "92% хлопок, 8% спандекс",
+    care: "Ручная бережная стирка в холодной воде",
+    description: "Базовая футболка с круглым вырезом из супермягкого хлопкового трикотажа.",
+    fit: "По фигуре. Рост модели 175 см, на ней размер S",
+    images: 6, // артикул FW26BASICCREWTEE
+  },
+  {
+    slug: "basic-tee-black",
+    name: "Футболка базовая",
+    category: "t-shirts",
+    color: "Чёрный",
+    price: 2500,
+    isNew: true,
+    sizes: ["S", "M", "L", "XL", "2XL"],
+    composition: "92% хлопок, 8% спандекс",
+    care: "Ручная бережная стирка в холодной воде",
+    description: "Базовая футболка с круглым вырезом из супермягкого хлопкового трикотажа.",
+    fit: "По фигуре. Рост модели 175 см, на ней размер S",
+    images: 6, // артикул FW26BASICCREWTEE
+  },
   {
     slug: "midi-dress-burgundy",
     name: "Платье миди с пышной юбкой",

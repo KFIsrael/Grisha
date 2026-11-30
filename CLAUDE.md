@@ -19,7 +19,7 @@
 - `src/data/products.ts` — каталог: товары, категории, описания. Чтобы добавить товар, допишите объект и положите фото в `public/images/p/{slug}-{n}.webp`.
 - `src/data/site.ts` — контакты, ссылки, номер WhatsApp.
 - `src/app/page.tsx` — главная: первый экран, манифест, категории, новинки, линия Grisha, образы, бутик.
-- `src/app/catalog` — каталог с фильтрами (`?c=new|dresses|outerwear|knit|tops|trousers|denim|skirts`) и карточки товаров `/catalog/[slug]`.
+- `src/app/catalog` — каталог с фильтрами (`?c=new|dresses|outerwear|knit|t-shirts|tops|trousers|denim|skirts`) и карточки товаров `/catalog/[slug]`.
 - `src/app/about`, `src/app/contacts` — страницы «О нас» и «Бутик».
 
 ## Откуда материалы
