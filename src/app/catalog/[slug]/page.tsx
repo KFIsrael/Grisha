@@ -57,7 +57,7 @@ export default async function ProductPage({ params }: Props) {
             </div>
           </div>
 
-          <ProductActions name={p.name} color={p.color} sizes={p.sizes} />
+          <ProductActions slug={p.slug} name={p.name} color={p.color} sizes={p.sizes} canBuy={!!p.price && p.sizes.length > 0} />
 
           <p className="pdp__note">
             Примерить можно в бутике: {site.addressShort}. Напишите заранее — отложим нужный размер.
@@ -82,8 +82,9 @@ export default async function ProductPage({ params }: Props) {
               <summary>Примерка и заказ</summary>
               <div className="details__body">
                 <p>
-                  Менеджер подтвердит наличие и пришлёт ссылку на оплату. Вещь можно забрать и примерить в бутике на
-                  Плющихе или получить с доставкой. <Link href="/delivery">Оплата, доставка и возврат</Link>
+                  Оплатить картой можно на сайте: добавьте вещь в корзину и оформите заказ. Или напишите менеджеру,
+                  он пришлёт ссылку на оплату. Вещь можно забрать и примерить в бутике на Плющихе или получить с
+                  доставкой. <Link href="/delivery">Оплата, доставка и возврат</Link>
                 </p>
               </div>
             </details>
