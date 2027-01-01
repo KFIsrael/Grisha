@@ -6,6 +6,7 @@ export type CategoryKey =
   | "dresses"
   | "outerwear"
   | "knit"
+  | "sweatshirts"
   | "t-shirts"
   | "tops"
   | "trousers"
@@ -16,6 +17,7 @@ export const categories: { key: CategoryKey; title: string }[] = [
   { key: "dresses", title: "Платья" },
   { key: "outerwear", title: "Верхняя одежда" },
   { key: "knit", title: "Трикотаж" },
+  { key: "sweatshirts", title: "Худи и свитшоты" },
   { key: "t-shirts", title: "Футболки" },
   { key: "tops", title: "Рубашки и топы" },
   { key: "trousers", title: "Брюки" },
@@ -40,6 +42,111 @@ export type Product = {
 };
 
 export const products: Product[] = [
+  {
+    slug: "sweatshirt-chic-grey",
+    name: "Свитшот «très chic»",
+    category: "sweatshirts",
+    color: "Серый меланж",
+    price: 6000,
+    isNew: true,
+    sizes: ["S", "M", "L", "XL", "2XL"],
+    composition: "84% хлопок, 16% полиэстер",
+    care: "Ручная бережная стирка в холодной воде; гладить при средней температуре; стирать с вещами похожего цвета",
+    description:
+      "Свитшот оверсайз из премиального футера с надписью très chic на груди. Горловина отделана бархатной лентой. Хорошо смотрится и с джинсами, и в классическом образе.",
+    fit: "Оверсайз. Рост модели 175 см, на ней размер S",
+    images: 6, // артикул FW26ERINCHIC; фото и данные из таблицы клиента 30.12.2026
+  },
+  {
+    slug: "sweatshirt-chic-navy",
+    name: "Свитшот «très chic»",
+    category: "sweatshirts",
+    color: "Тёмно-синий",
+    price: 6000,
+    isNew: true,
+    sizes: ["S", "M", "L", "XL", "2XL"],
+    composition: "84% хлопок, 16% полиэстер",
+    care: "Ручная бережная стирка в холодной воде; гладить при средней температуре; стирать с вещами похожего цвета",
+    description:
+      "Свитшот оверсайз из премиального футера с надписью très chic на груди. Горловина отделана бархатной лентой. Хорошо смотрится и с джинсами, и в классическом образе.",
+    fit: "Оверсайз. Рост модели 175 см, на ней размер S",
+    images: 6, // артикул FW26ERINCHIC; фото и данные из таблицы клиента 30.12.2026
+  },
+  {
+    slug: "sweatshirt-coffee-grey",
+    name: "Свитшот «but first, coffee»",
+    category: "sweatshirts",
+    color: "Серый меланж",
+    price: 6000,
+    isNew: true,
+    sizes: ["S", "M", "L", "XL", "2XL"],
+    composition: "84% хлопок, 16% полиэстер",
+    care: "Ручная бережная стирка в холодной воде; гладить при средней температуре; стирать с вещами похожего цвета",
+    description:
+      "Свитшот оверсайз из премиального футера с надписью but first, coffee на груди. Горловина отделана бархатной лентой. Хорошо смотрится и с джинсами, и в классическом образе.",
+    fit: "Оверсайз. Рост модели 175 см, на ней размер S",
+    images: 6, // артикул FW26ERINCOFFEE; фото и данные из таблицы клиента 30.12.2026
+  },
+  {
+    slug: "sweatshirt-coffee-light-blue",
+    name: "Свитшот «but first, coffee»",
+    category: "sweatshirts",
+    color: "Голубой",
+    price: 6000,
+    isNew: true,
+    sizes: ["S", "M", "L", "XL", "2XL"],
+    composition: "84% хлопок, 16% полиэстер",
+    care: "Ручная бережная стирка в холодной воде; гладить при средней температуре; стирать с вещами похожего цвета",
+    description:
+      "Свитшот оверсайз из премиального футера с надписью but first, coffee на груди. Горловина отделана бархатной лентой. Хорошо смотрится и с джинсами, и в классическом образе.",
+    fit: "Оверсайз. Рост модели 175 см, на ней размер S",
+    images: 6, // артикул FW26ERINCOFFEE; фото и данные из таблицы клиента 30.12.2026
+  },
+  {
+    slug: "sweatshirt-creme-grey",
+    name: "Свитшот «crème de la crème»",
+    category: "sweatshirts",
+    color: "Серый меланж",
+    price: 6000,
+    isNew: true,
+    sizes: ["S", "M", "L", "XL", "2XL"],
+    composition: "84% хлопок, 16% полиэстер",
+    care: "Ручная бережная стирка в холодной воде; гладить при средней температуре; стирать с вещами похожего цвета",
+    description:
+      "Свитшот оверсайз из премиального футера с надписью crème de la crème на груди. Горловина отделана бархатной лентой. Хорошо смотрится и с джинсами, и в классическом образе.",
+    fit: "Оверсайз. Рост модели 175 см, на ней размер S",
+    images: 6, // артикул FW26ERINCREME; фото и данные из таблицы клиента 30.12.2026
+  },
+  {
+    slug: "sweatshirt-creme-black",
+    name: "Свитшот «crème de la crème»",
+    category: "sweatshirts",
+    color: "Чёрный",
+    price: 6000,
+    isNew: true,
+    sizes: ["S", "M", "L", "XL", "2XL"],
+    composition: "84% хлопок, 16% полиэстер",
+    care: "Ручная бережная стирка в холодной воде; гладить при средней температуре; стирать с вещами похожего цвета",
+    description:
+      "Свитшот оверсайз из премиального футера с надписью crème de la crème на груди. Горловина отделана бархатной лентой. Хорошо смотрится и с джинсами, и в классическом образе.",
+    fit: "Оверсайз. Рост модели 175 см, на ней размер S",
+    images: 6, // артикул FW26ERINCREME; фото и данные из таблицы клиента 30.12.2026
+  },
+  {
+    slug: "sweatshirt-creme-green",
+    name: "Свитшот «crème de la crème»",
+    category: "sweatshirts",
+    color: "Зелёный",
+    price: 6000,
+    isNew: true,
+    sizes: ["S", "M", "L", "XL", "2XL"],
+    composition: "84% хлопок, 16% полиэстер",
+    care: "Ручная бережная стирка в холодной воде; гладить при средней температуре; стирать с вещами похожего цвета",
+    description:
+      "Свитшот оверсайз из премиального футера с надписью crème de la crème на груди. Горловина отделана бархатной лентой. Хорошо смотрится и с джинсами, и в классическом образе.",
+    fit: "Оверсайз. Рост модели 175 см, на ней размер S",
+    images: 6, // артикул FW26ERINCREME; фото и данные из таблицы клиента 30.12.2026
+  },
   {
     slug: "knit-polo-dress-black",
     name: "Платье трикотажное с воротником поло",
@@ -368,7 +475,7 @@ export const products: Product[] = [
   {
     slug: "hoodie-zip-grey",
     name: "Худи-бомбер из тедди-флиса",
-    category: "knit",
+    category: "sweatshirts",
     color: "Серый",
     price: 8000,
     isNew: true,
@@ -384,7 +491,7 @@ export const products: Product[] = [
   {
     slug: "hoodie-zip-beige",
     name: "Худи-бомбер из тедди-флиса",
-    category: "knit",
+    category: "sweatshirts",
     color: "Бежевый",
     price: 8000,
     isNew: true,
