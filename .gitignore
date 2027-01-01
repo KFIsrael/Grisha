@@ -10,3 +10,7 @@ next-env.d.ts
 .claude/settings.local.json
 CLAUDE.local.md
 materials/
+
+# Доступы к платёжному шлюзу: пишутся только при выкладке
+public/api/config.php
+public/api/certs/

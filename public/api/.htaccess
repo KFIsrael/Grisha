@@ -1,0 +1,6 @@
+# Наружу открыты только pay.php, status.php и catalog.json
+<FilesMatch "^(config|lib)\.php$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/api/certs/
+Options -Indexes

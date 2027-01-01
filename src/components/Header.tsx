@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { activeCategories } from "@/data/products";
+import { useCartCount } from "@/lib/cart";
 import Logo from "@/components/Logo";
 import { site, whatsappLink } from "@/data/site";
 
@@ -13,6 +14,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [overHero, setOverHero] = useState(isHome);
   const [open, setOpen] = useState(false);
+  const cartCount = useCartCount();
 
   useEffect(() => {
     const onScroll = () => {
@@ -79,6 +81,9 @@ export default function Header() {
           <a href={whatsappLink()} className="header__link" target="_blank" rel="noopener">
             WhatsApp
           </a>
+          <Link href="/cart" className="header__link header__cart" aria-label={`Корзина, товаров: ${cartCount}`}>
+            Корзина{cartCount > 0 && <span className="header__cart-count">{cartCount}</span>}
+          </Link>
         </div>
       </header>
 
@@ -89,6 +94,7 @@ export default function Header() {
             <li><Link href="/catalog?c=new">Новинки</Link></li>
             <li><Link href="/about">О нас</Link></li>
             <li><Link href="/contacts">Бутик</Link></li>
+            <li><Link href="/cart">Корзина{cartCount > 0 ? ` (${cartCount})` : ""}</Link></li>
           </ul>
           <ul className="menu__cats">
             {activeCategories.map((c) => (

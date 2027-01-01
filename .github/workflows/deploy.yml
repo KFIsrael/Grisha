@@ -27,6 +27,16 @@ name: Deploy
 # Папка сайта — обычная переменная репозитория (там же, вкладка Variables), не секрет:
 #   DEPLOY_PATH      папка сайта, как её видит FTP-пользователь (сейчас «/»)
 # В ней нет доступа, а секрет «/» GitHub прятал бы в логах вместе с каждой косой чертой.
+#
+# Оплата картой (интернет-эквайринг Альфа-Банка). Если секретов нет, сайт выкладывается как раньше,
+# а кнопка «Оплатить картой» отвечает «временно недоступна» и предлагает WhatsApp.
+#   Secrets:   ALFA_USER       логин API платёжного шлюза (выдаёт банк, обычно оканчивается на -api)
+#              ALFA_PASSWORD   его пароль
+#   Variables: ALFA_GATEWAY    адрес REST API шлюза из письма банка, до register.do включительно не писать,
+#                              например https://<шлюз>/payment/rest/ (сначала тестовый, потом боевой)
+#              ALFA_FISCAL     1 — передавать корзину для чека 54-ФЗ (если чеки делает банк), иначе пусто
+#              ALFA_TAX_TYPE   ставка НДС для чека по справочнику банка (по умолчанию 0 — без НДС)
+# Из них при выкладке собирается out/api/config.php. В git его нет, наружу его не отдаёт .htaccess.
 
 on:
   push:
@@ -110,6 +120,47 @@ jobs:
           fi
           echo "Сборка коммита $(git rev-parse --short HEAD): $(find out -type f | wc -l) файлов, $(du -sh out | cut -f1)"
 
+      # Настройки оплаты картой. var_export экранирует значения, так что пароль не сломает PHP.
+      # Корневой сертификат Минцифры кладём рядом: банк может работать на сертификатах Russian Trusted Root CA.
+      - name: Payment config
+        env:
+          ALFA_USER: ${{ secrets.ALFA_USER }}
+          ALFA_PASSWORD: ${{ secrets.ALFA_PASSWORD }}
+          ALFA_GATEWAY: ${{ vars.ALFA_GATEWAY }}
+          ALFA_FISCAL: ${{ vars.ALFA_FISCAL }}
+          ALFA_TAX_TYPE: ${{ vars.ALFA_TAX_TYPE }}
+        run: |
+          [ -f out/api/pay.php ] && [ -f out/api/catalog.json ] || { echo "::error::В сборке нет out/api/pay.php или catalog.json"; exit 1; }
+          if [ -z "$ALFA_USER" ] || [ -z "$ALFA_PASSWORD" ] || [ -z "$ALFA_GATEWAY" ]; then
+            echo "::warning::Секреты ALFA_USER/ALFA_PASSWORD или переменная ALFA_GATEWAY не заданы — оплата картой на сайте будет выключена"
+            exit 0
+          fi
+          case "$ALFA_GATEWAY" in
+            https://*/) ;;
+            *) echo "::error::ALFA_GATEWAY должен начинаться с https:// и заканчиваться косой чертой"; exit 1 ;;
+          esac
+          php -r '
+            $c = array(
+              "userName" => getenv("ALFA_USER"),
+              "password" => getenv("ALFA_PASSWORD"),
+              "gateway"  => getenv("ALFA_GATEWAY"),
+              "fiscal"   => getenv("ALFA_FISCAL") === "1",
+              "taxType"  => (int) getenv("ALFA_TAX_TYPE"),
+            );
+            file_put_contents("out/api/config.php", "<?php\nreturn " . var_export($c, true) . ";\n");
+          '
+          php -l out/api/config.php >/dev/null
+          mkdir -p out/api/certs
+          cp /etc/ssl/certs/ca-certificates.crt out/api/certs/ca.pem
+          if curl -fsS --max-time 30 https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt -o root.crt \
+             && openssl x509 -in root.crt -noout -subject | grep -q 'Russian Trusted Root CA'; then
+            cat root.crt >> out/api/certs/ca.pem
+            echo "Сертификат Russian Trusted Root CA добавлен"
+          else
+            echo "::warning::Не удалось скачать корневой сертификат Минцифры — PHP будет проверять банк по сертификатам хостинга"
+          fi
+          echo "Оплата картой включена, шлюз: $ALFA_GATEWAY"
+
       - name: Install lftp
         run: |
           sudo apt-get update -qq
@@ -182,12 +233,27 @@ jobs:
 
           # Три прохода, чтобы посетитель не застал страницу без её файлов:
           # 1) скрипты, стили и фото; 2) страницы; 3) удаление того, чего больше нет в сборке.
+          # api/config.php с доступами к банку заливается только в третьем проходе и только после
+          # проверки, что PHP на хостинге исполняется: иначе сервер отдал бы файл с паролем как текст.
           # Каждый файл заливается рядом под временным именем (.in.<имя>) и одним переименованием
           # встаёт на место старого — файл на сайте не пропадает и не бывает недолитым.
           # Временные файлы оборванной выкладки удалит третий проход: их нет в сборке
           # (по умолчанию lftp файлы .in.* не замечает — это снято в mirror:exclude-regex выше).
-          lftp -c "$OPEN; mirror --reverse --no-perms --parallel=3 --verbose --exclude-glob *.html --exclude-glob *.txt $EXCLUDE out \"$REMOTE\""
-          lftp -c "$OPEN; mirror --reverse --no-perms --parallel=3 --verbose $EXCLUDE out \"$REMOTE\""
+          NOCONF="--exclude-glob api/config.php"
+          lftp -c "$OPEN; mirror --reverse --no-perms --parallel=3 --verbose --exclude-glob *.html --exclude-glob *.txt $NOCONF $EXCLUDE out \"$REMOTE\""
+          lftp -c "$OPEN; mirror --reverse --no-perms --parallel=3 --verbose $NOCONF $EXCLUDE out \"$REMOTE\""
+          if [ -f out/api/config.php ]; then
+            body=$(curl -sS --max-time 20 "$SITE/api/status.php" | head -c 200)
+            case "$body" in
+              "{"*) echo "ok   PHP на хостинге работает" ;;
+              *) echo "::error::$SITE/api/status.php ответил не JSON — PHP не исполняется? Доступы к банку не заливаем"; exit 1 ;;
+            esac
+            code=$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "$SITE/api/lib.php")
+            case "$code" in
+              403|404|500) echo "ok   служебные файлы api закрыты ($code)" ;;
+              *) echo "::error::$SITE/api/lib.php отвечает $code — .htaccess в api не работает. Доступы к банку не заливаем"; exit 1 ;;
+            esac
+          fi
           lftp -c "$OPEN; mirror --reverse --no-perms --delete --verbose $EXCLUDE out \"$REMOTE\""
           lftp -c "$OPEN; cd \"$REMOTE\"; cls -l .htaccess"
 
@@ -213,6 +279,9 @@ jobs:
           same "$SITE/catalog/" out/catalog/index.html
           same "$SITE/sitemap.xml" out/sitemap.xml
           same "$SITE/__next.__PAGE__.txt" out/__next.__PAGE__.txt
+          same "$SITE/api/catalog.json" out/api/catalog.json
+          code=$(curl -sS --max-time 20 -o config.out -w '%{http_code}' "$SITE/api/config.php")
+          if [ "$code" != 200 ] || [ ! -s config.out ]; then echo "ok   api/config.php наружу не отдаётся ($code)"; else echo "::error::$SITE/api/config.php отдаёт содержимое! Срочно сменить пароль API в кабинете банка"; fail=1; fi
           redirect "http://grisha.shop/" "https://grisha.shop/"
           redirect "https://www.grisha.shop/" "https://grisha.shop/"
           code=$(curl -sS --max-time 20 -o not-found.html -w '%{http_code}' "$SITE/net-takoj-stranicy-$GITHUB_RUN_ID/")
